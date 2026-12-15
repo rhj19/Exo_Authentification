@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Exo_Authentification.Application\Exo_Authentification.Application.csproj" />
+    <ProjectReference Include="..\Exo_Authentification.Infrastructure\Exo_Authentification.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

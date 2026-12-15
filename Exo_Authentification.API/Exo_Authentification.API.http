@@ -1,0 +1,6 @@
+@Exo_Authentification.API_HostAddress = http://localhost:5186
+
+GET {{Exo_Authentification.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

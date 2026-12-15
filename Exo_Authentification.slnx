@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Exo_Authentification.API/Exo_Authentification.API.csproj" />
+  <Project Path="Exo_Authentification.Application/Exo_Authentification.Application.csproj" />
+  <Project Path="Exo_Authentification.Domain/Exo_Authentification.Domain.csproj" />
+  <Project Path="Exo_Authentification.Infrastructure/Exo_Authentification.Infrastructure.csproj" />
+</Solution>
