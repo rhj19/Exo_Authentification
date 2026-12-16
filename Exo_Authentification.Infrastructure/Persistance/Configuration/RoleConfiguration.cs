@@ -19,8 +19,10 @@ namespace Exo_Authentification.Infrastructure.Persistance.Configuration
                 .IsRequired()
                 .HasMaxLength(300);
 
-            builder.Property(r =>r.Description)
-                .IsRequired();
+            builder.HasData(
+                new Role { Id = Guid.Parse("1") , Name = "Client"},
+                new Role { Id = Guid.Parse("2"), Name= "Admin"}
+                );
 
             builder.HasMany(r => r.user)
                 .WithOne(u => u.Role)
