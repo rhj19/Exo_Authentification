@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Exo_Authentification.Domain.Interfaces
 {
-    internal interface IUserRepository
+    public interface IUserRepository
     {
     }
 }
