@@ -8,7 +8,7 @@ namespace Exo_Authentification.Domain.Interfaces
     public interface IProduitRepositor
     {
         Task<List<Produit>> GetProduitAsync();
-        Task<Produit> GetProduitByIdAsync(Guid Id);
+        Task<Produit?> GetProduitByIdAsync(Guid Id);
         Task AddProduitAsync(Produit Produit);
         Task UpdateProduitAsync(Produit Produit);
         Task DeleteProduitAsync(Guid Id);
