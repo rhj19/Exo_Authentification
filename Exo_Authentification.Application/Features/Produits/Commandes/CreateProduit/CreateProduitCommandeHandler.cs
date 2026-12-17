@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Produits.Commandes.CreateProduit
 {
-    public class CreateProduitCommandeHandler(IProduitRepositor produitRepositor)
+    public class CreateProduitCommandeHandler(IProduitRepositor produitRepositor, IUnitOfWork unitOfWork)
         : IRequestHandler<CreateProduitCommande,  Guid>
     {
         public async Task<Guid> Handle(CreateProduitCommande request, CancellationToken cancellationToken)
@@ -16,6 +16,8 @@ namespace Exo_Authentification.Application.Features.Produits.Commandes.CreatePro
             var produit = new Produit(Guid.NewGuid(), request.Name, request.Type, request.Price);
 
             await produitRepositor.AddProduitAsync(produit);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return produit.Id;
         }

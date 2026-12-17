@@ -4,7 +4,5 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Produits.Commandes.CreateProduit
 {
-    internal class CreateProduitResponse
-    {
-    }
+    public record CreateProduitResponse(Guid id, string name, string type, decimal price);
 }

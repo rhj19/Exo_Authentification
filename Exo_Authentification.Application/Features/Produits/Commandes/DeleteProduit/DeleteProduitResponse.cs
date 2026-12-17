@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Produits.Commandes.DeleteProduit
 {
-    internal class DeleteProduitResponse
+    public record DeleteProduitResponse(Guid id, string name, string type, decimal price)
     {
     }
 }

@@ -10,6 +10,6 @@ namespace Exo_Authentification.Application.Features.Produits.Commandes.UpdatePro
         public Guid Id { get; set; } = Id;
         public string Name { get; set; } = string.Empty;
         public string Type {  get; set; } = string.Empty;
-        public string Price {  get; set; } = string.Empty;
+        public decimal Price {  get; set; }
     }
 }

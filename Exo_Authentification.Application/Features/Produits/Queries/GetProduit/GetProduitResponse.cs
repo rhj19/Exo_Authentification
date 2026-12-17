@@ -2,9 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Exo_Authentification.Application.Features.Roles.Queries.GetRole
+namespace Exo_Authentification.Application.Features.Produits.Queries.GetProduit
 {
-    internal class GetRoleResponse
-    {
-    }
+    public record GetProduitResponse(Guid id, string name, string type, decimal price);
 }

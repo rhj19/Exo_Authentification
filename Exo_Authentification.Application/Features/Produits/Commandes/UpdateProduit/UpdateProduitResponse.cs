@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Produits.Commandes.UpdateProduit
 {
-    internal class UpdateProduitResponse
+    public record UpdateProduitResponse(Guid id, string name, string type, decimal price)
     {
     }
 }

@@ -14,7 +14,7 @@ namespace Exo_Authentification.Application.Features.Produits.Queries.GetProduitB
             var produit = await produitRepositor.GetProduitByIdAsync(request.Id);
 
             if (produit is null)
-                return null;
+                return null!;
 
             return new GetProduitByIdResponse(
                 produit.Id,
