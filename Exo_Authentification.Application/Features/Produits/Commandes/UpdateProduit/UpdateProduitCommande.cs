@@ -8,5 +8,8 @@ namespace Exo_Authentification.Application.Features.Produits.Commandes.UpdatePro
     public class UpdateProduitCommande(Guid Id) : IRequest<bool>
     {
         public Guid Id { get; set; } = Id;
+        public string Name { get; set; } = string.Empty;
+        public string Type {  get; set; } = string.Empty;
+        public string Price {  get; set; } = string.Empty;
     }
 }
