@@ -11,6 +11,8 @@ namespace Exo_Authentification.Domain.Entities
         public string Type {  get; set; } = string.Empty;
         public decimal Price { get; set; }
 
+        private Produit() { }
+
         public Produit(Guid id, string name, string type, decimal price)
         {
             Id = id;

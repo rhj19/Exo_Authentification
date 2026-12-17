@@ -13,15 +13,15 @@ namespace Exo_Authentification.Infrastructure.Persistance.Configuration
         {
             builder.ToTable("Role");
 
-            builder.HasKey("RoleId");
+            builder.HasKey("Id");
 
             builder.Property(r => r.Name)
                 .IsRequired()
                 .HasMaxLength(300);
 
             builder.HasData(
-                new Role { Id = Guid.Parse("1") , Name = "Client"},
-                new Role { Id = Guid.Parse("2"), Name= "Admin"}
+                new Role ( Guid.Parse("11111111-1111-1111-1111-111111111111"), "Client"),
+                new Role ( Guid.Parse("22222222-2222-2222-2222-222222222222"), "Admin")
                 );
 
             builder.HasMany(r => r.user)

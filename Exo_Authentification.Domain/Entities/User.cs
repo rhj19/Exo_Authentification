@@ -6,12 +6,14 @@ namespace Exo_Authentification.Domain.Entities
 {
     public class User
     {
-        public Guid Id { get; set; }
-        public string UserName { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public Guid RoleId { get; set; }
-        public Role Role { get; set; } = null!;
+        public Guid Id { get; private set; }
+        public string UserName { get; private set; } = string.Empty;
+        public string Password { get; private set; } = string.Empty;
+        public string Email { get; private set; } = string.Empty;
+        public Guid RoleId { get; private set; }
+        public Role Role { get; private set; } = null!;
+
+        private User() { }
 
         public User(Guid id, string userName, string password, string email, Role role, Guid roleId)
         {
