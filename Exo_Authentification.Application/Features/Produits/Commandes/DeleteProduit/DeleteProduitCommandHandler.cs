@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Produits.Commandes.DeleteProduit
 {
-    public class DeleteProduitCommandHandler(IProduitRepositor produitRepositor)
+    public class DeleteProduitCommandHandler(IProduitRepositor produitRepositor, IUnitOfWork unitOfWork)
         : IRequestHandler<DeleteProduitCommande, bool>
     {
         public async Task<bool> Handle(DeleteProduitCommande request, CancellationToken cancellationToken)
@@ -17,6 +17,8 @@ namespace Exo_Authentification.Application.Features.Produits.Commandes.DeletePro
                 return false;
 
             await produitRepositor.DeleteProduitAsync(request.Id);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }

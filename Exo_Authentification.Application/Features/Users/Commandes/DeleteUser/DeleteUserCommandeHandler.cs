@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Users.Commandes.DeleteUser
 {
-    public class DeleteUserCommandeHandler(IUserRepository userRepository)
+    public class DeleteUserCommandeHandler(IUserRepository userRepository, IUnitOfWork unitOfWork)
         : IRequestHandler<DeleteUserCommande, bool>
     {
         public async Task<bool> Handle(DeleteUserCommande request, CancellationToken cancellationToken)
@@ -17,6 +17,8 @@ namespace Exo_Authentification.Application.Features.Users.Commandes.DeleteUser
                 return false;
 
             await userRepository.DeleteUserAsync(request.Id);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }

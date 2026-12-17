@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Users.Commandes.UpdateUser
 {
-    public class UpdateUserCommandeHandler(IUserRepository userRepository)
+    public class UpdateUserCommandeHandler(IUserRepository userRepository, IUnitOfWork unitOfWork)
         : IRequestHandler <UpdateUserCommande, bool>
     {
         public async Task<bool> Handle(UpdateUserCommande request, CancellationToken cancellationToken)
@@ -19,6 +19,8 @@ namespace Exo_Authentification.Application.Features.Users.Commandes.UpdateUser
             user.Update(request.Id, request.UserName, request.Email, request.Password);
 
             await userRepository.UpdateUserAsync(user);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             return true;
         }
