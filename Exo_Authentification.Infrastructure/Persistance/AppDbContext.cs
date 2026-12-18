@@ -14,6 +14,7 @@ namespace Exo_Authentification.Infrastructure.Persistance
 
         public DbSet<Produit> Produit => Set<Produit>();
         public DbSet<User> User => Set<User>();
+        public DbSet<Role> Role => Set<Role>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

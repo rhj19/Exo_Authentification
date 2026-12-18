@@ -19,6 +19,11 @@ namespace Exo_Authentification.Infrastructure.Persistance.Repositories
             return await context.User.FindAsync(id);
         }
 
+        public async Task<User?> GetUserByEmailAsync(String email)
+        {
+            return await context.User.FirstOrDefaultAsync(u => u.Email == email);
+        }
+
         public async Task AddUserAsync(User user)
         {
             await context.User.AddAsync(user);

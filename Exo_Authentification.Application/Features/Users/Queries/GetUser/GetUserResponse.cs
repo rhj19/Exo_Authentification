@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Exo_Authentification.Application.Features.Users.Queries.GetUser
 {
-    public record GetUserResponse(Guid id, string userName, string password, string email)
+    public record GetUserResponse(Guid id, string userName, string email, string password)
     {
     }
 }

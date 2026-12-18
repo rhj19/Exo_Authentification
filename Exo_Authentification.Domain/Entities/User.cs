@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Exo_Authentification.Domain.Entities
@@ -15,20 +16,22 @@ namespace Exo_Authentification.Domain.Entities
 
         private User() { }
 
-        public User(Guid id, string userName, string password, string email)
+        public User(Guid id, string userName, string email, string password, Guid roleId)
         {
             Id = id;
             UserName = userName;
-            Password = password;
             Email = email;
+            Password = password;
+            RoleId = roleId;
+
         }
 
-        public void Update(Guid id, string userName, string password, string email)
+        public void Update(Guid id, string userName, string email, string password)
         {
             Id = id;
             UserName = userName;
-            Password = password;
             Email = email;
+            Password = password;
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Exo_Authentification.Application
     public static class DependancyInjection
     {
         public static IServiceCollection AddApplication(
-       this IServiceCollection services)
+            this IServiceCollection services)
         {
             services.AddMediatR(cfg =>
                 cfg.RegisterServicesFromAssembly(

@@ -15,17 +15,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-WebApplication app;
-try
-{
-    app = builder.Build();
-}
-catch (AggregateException ex)
-{
-    foreach (var e in ex.InnerExceptions)
-        Console.WriteLine(e.InnerException?.Message ?? e.Message);
-    throw;
-}
+var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
